@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "dorm-chair",
+  "title": "Dorm chair",
+  "description": "An adjustable university dorm chair for Blender, in oak with padded or wooden seats, that rocks back on its runners.",
+  "version": "1.0.0",
+  "type": "assembly",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/dorm-chair",
+  "tags": [
+    "2000s",
+    "bedroom",
+    "chair",
+    "college",
+    "dorm",
+    "furniture",
+    "modern",
+    "oak",
+    "upholstery"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/upholstery-fabric": "1.0.0",
+      "StoryUniverseStudio/wood-oak-varnished": "1.0.0"
+    },
+    "build": {
+      "StoryUniverseStudio/sawn-board": "1.0.0",
+      "StoryUniverseStudio/seat-pad": "1.0.0",
+      "StoryUniverseStudio/upholstery-fabric": "1.0.0",
+      "StoryUniverseStudio/wood-oak-varnished": "1.0.0"
+    }
+  }
+}

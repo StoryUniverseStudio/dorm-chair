@@ -1,30 +1,20 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
   "schema": 1,
   "name": "dorm-chair",
   "title": "Dorm chair",
   "description": "An adjustable university dorm chair for Blender, in oak with padded or wooden seats, that rocks back on its runners.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/dorm-chair",
-  "tags": [
-    "2000s",
-    "bedroom",
-    "chair",
-    "college",
-    "dorm",
-    "furniture",
-    "modern",
-    "oak",
-    "upholstery"
-  ],
+  "tags": ["2000s", "bedroom", "chair", "college", "dorm", "furniture", "modern", "oak", "upholstery"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
+  "blender": {"tested": "5.3"},
   "dependencies": {
     "open": {
+      "StoryUniverseStudio/sawn-board": "1.0.0",
+      "StoryUniverseStudio/seat-pad": "1.0.0",
       "StoryUniverseStudio/upholstery-fabric": "1.0.0",
       "StoryUniverseStudio/wood-oak-varnished": "1.0.0"
     },
@@ -34,5 +24,97 @@
       "StoryUniverseStudio/upholstery-fabric": "1.0.0",
       "StoryUniverseStudio/wood-oak-varnished": "1.0.0"
     }
+  },
+  "interface": {
+    "offers": [
+      {
+        "name": "Dorm chair",
+        "kind": "collection",
+        "file": "Dorm chair.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.457, "min": 0.38, "max": 0.62},
+          {
+            "name": "Depth",
+            "type": "number",
+            "unit": "m",
+            "default": 0.572,
+            "min": 0.5,
+            "max": 0.68,
+            "description": "Along the runners. A very tall back leans out past them"
+          },
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.813, "min": 0.72, "max": 1.0},
+          {
+            "name": "Seat height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.457,
+            "min": 0.4,
+            "max": 0.54,
+            "description": "To the front edge of the seat"
+          },
+          {
+            "name": "Lean",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "0 is upright. 1 rocks it back onto the sloping part of the runners"
+          },
+          {"name": "Padded seat", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 is bare wood"},
+          {"name": "Padded back", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 is bare wood"},
+          {
+            "name": "Fabric colour",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 5,
+            "description": "0 green, 1 navy, 2 burgundy, 3 charcoal, 4 grey, 5 brown"
+          },
+          {"name": "Wood colour", "type": "integer", "default": 0, "min": 0, "max": 2, "description": "0 light, 1 honey, 2 brown"},
+          {
+            "name": "Wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.35,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Knocks, rubbed edges and a pressed-down seat"
+          },
+          {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
+        ]
+      }
+    ],
+    "ready_made": [
+      {"file": "Dorm chair - Hero.blend", "level": "Hero", "items": [{"name": "Dorm chair", "size": [0.459, 0.5826, 0.8122]}]},
+      {"file": "Dorm chair - Standard.blend", "level": "Standard", "items": [{"name": "Dorm chair", "size": [0.459, 0.5825, 0.8122]}]},
+      {"file": "Dorm chair - Background.blend", "level": "Background", "items": [{"name": "Dorm chair", "size": [0.457, 0.5822, 0.813]}]},
+      {"file": "Dorm chair wooden - Hero.blend", "level": "Hero", "items": [{"name": "Dorm chair wooden", "size": [0.457, 0.5815, 0.8122]}]},
+      {
+        "file": "Dorm chair leaning - Hero.blend",
+        "level": "Hero",
+        "items": [{"name": "Dorm chair leaning", "size": [0.459, 0.7028, 0.7644]}]
+      },
+      {
+        "file": "Dorm chair wooden - Standard.blend",
+        "level": "Standard",
+        "items": [{"name": "Dorm chair wooden", "size": [0.457, 0.5815, 0.8122]}]
+      },
+      {
+        "file": "Dorm chair leaning - Standard.blend",
+        "level": "Standard",
+        "items": [{"name": "Dorm chair leaning", "size": [0.459, 0.7021, 0.7641]}]
+      },
+      {
+        "file": "Dorm chair wooden - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Dorm chair wooden", "size": [0.457, 0.5822, 0.813]}]
+      },
+      {
+        "file": "Dorm chair leaning - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Dorm chair leaning", "size": [0.457, 0.7044, 0.7656]}]
+      }
+    ]
   }
 }

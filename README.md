@@ -37,9 +37,9 @@ Open `Dorm chair.blend`, select the **Dorm chair** empty and change its custom p
 | Width, Depth, Height | The size. Depth is along the runners | 0.38 to 0.62 m, 0.50 to 0.68 m, 0.72 to 1.00 m |
 | Seat height | To the front edge of the seat | 0.40 to 0.54 m |
 | Lean | 0 is upright, 1 is tipped right back | 0 to 1 |
-| Padded seat, Padded back | 0 is bare wood | 0 or 1 |
-| Fabric colour | Green, navy, burgundy, charcoal, grey or brown | 0 to 5 |
-| Wood colour | Light, honey or brown | 0 to 2 |
+| Padded seat, Padded back | Off is bare wood | 0 off, 1 on |
+| Fabric colour | The padding | 0 green, 1 navy, 2 burgundy, 3 charcoal, 4 grey, 5 brown |
+| Wood colour | The stain on the oak | 0 light, 1 honey, 2 brown |
 | Wear | Knocks, rubbed edges and a pressed-down seat | 0 to 1 |
 
 - **A very tall back** leans out past the runners.
@@ -101,6 +101,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.1.0:** the recipe says where each part comes from. The tooltip of a setting with a fixed set of choices now lists them. Ready-made versions built from it record how far each moving part can go. It looks and works the same as before
 - **2.0.0:** now built from a recipe, `Dorm chair.json`, instead of its own scripts. The ready-made files are no longer stored here, because the recipe can build them. The adjustable chair looks and works the same. The old files and scripts are in version 1.1.0
 - **1.1.0:** links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before
 - **1.0.0:** first version

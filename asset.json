@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.4.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.6.0/asset.schema.json",
   "schema": 1,
   "name": "dorm-chair",
   "title": "Dorm chair",
   "description": "An adjustable university dorm chair for Blender, in oak with padded or wooden seats, that rocks back on its runners.",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/dorm-chair",
@@ -19,7 +19,7 @@
       "StoryUniverseStudio/wood-oak-varnished": "1.0.0"
     },
     "build": {
-      "StoryUniverseStudio/asset-format": "1.4.0",
+      "StoryUniverseStudio/asset-format": "1.6.1",
       "StoryUniverseStudio/sawn-board": "1.0.0",
       "StoryUniverseStudio/seat-pad": "1.0.0",
       "StoryUniverseStudio/upholstery-fabric": "1.0.0",
@@ -63,17 +63,42 @@
             "max": 1.0,
             "description": "0 is upright. 1 rocks it back onto the sloping part of the runners"
           },
-          {"name": "Padded seat", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 is bare wood"},
-          {"name": "Padded back", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 is bare wood"},
+          {
+            "name": "Padded seat",
+            "type": "integer",
+            "default": 1,
+            "min": 0,
+            "max": 1,
+            "choices": ["Off", "On"],
+            "description": "Off is bare wood. 0 off, 1 on"
+          },
+          {
+            "name": "Padded back",
+            "type": "integer",
+            "default": 1,
+            "min": 0,
+            "max": 1,
+            "choices": ["Off", "On"],
+            "description": "Off is bare wood. 0 off, 1 on"
+          },
           {
             "name": "Fabric colour",
             "type": "integer",
             "default": 0,
             "min": 0,
             "max": 5,
-            "description": "0 green, 1 navy, 2 burgundy, 3 charcoal, 4 grey, 5 brown"
+            "choices": ["Green", "Navy", "Burgundy", "Charcoal", "Grey", "Brown"],
+            "description": "0 Green, 1 Navy, 2 Burgundy, 3 Charcoal, 4 Grey, 5 Brown"
           },
-          {"name": "Wood colour", "type": "integer", "default": 0, "min": 0, "max": 2, "description": "0 light, 1 honey, 2 brown"},
+          {
+            "name": "Wood colour",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 2,
+            "choices": ["Light", "Honey", "Brown"],
+            "description": "0 Light, 1 Honey, 2 Brown"
+          },
           {
             "name": "Wear",
             "type": "number",

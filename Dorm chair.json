@@ -15,26 +15,11 @@
     },
     {"name": "Height", "as": "H", "default": 0.813, "min": 0.72, "max": 1, "unit": "m"},
     {"name": "Seat height", "as": "S", "default": 0.457, "min": 0.4, "max": 0.54, "unit": "m", "about": "To the front edge of the seat"},
-    {
-      "name": "Lean",
-      "as": "L",
-      "default": 0.0,
-      "min": 0,
-      "max": 1,
-      "unit": "share",
-      "about": "0 is upright. 1 rocks it back onto the sloping part of the runners"
-    },
-    {"name": "Padded seat", "as": "P", "default": 1, "min": 0, "max": 1, "about": "0 is bare wood"},
-    {"name": "Padded back", "as": "B", "default": 1, "min": 0, "max": 1, "about": "0 is bare wood"},
-    {
-      "name": "Fabric colour",
-      "as": "F",
-      "default": 0,
-      "min": 0,
-      "max": 5,
-      "about": "0 green, 1 navy, 2 burgundy, 3 charcoal, 4 grey, 5 brown"
-    },
-    {"name": "Wood colour", "as": "C", "default": 0, "min": 0, "max": 2, "about": "0 light, 1 honey, 2 brown"},
+    {"name": "Lean", "as": "L", "default": 0.0, "min": 0, "max": 1, "unit": "share", "about": "0 is upright. 1 rocks it back onto the sloping part of the runners", "motion": true},
+    {"name": "Padded seat", "as": "P", "default": 1, "min": 0, "max": 1, "about": "Off is bare wood", "on_off": true},
+    {"name": "Padded back", "as": "B", "default": 1, "min": 0, "max": 1, "about": "Off is bare wood", "on_off": true},
+    {"name": "Fabric colour", "as": "F", "default": 0, "min": 0, "max": 5, "choices": [{"value": 0, "name": "Green"}, {"value": 1, "name": "Navy"}, {"value": 2, "name": "Burgundy"}, {"value": 3, "name": "Charcoal"}, {"value": 4, "name": "Grey"}, {"value": 5, "name": "Brown"}]},
+    {"name": "Wood colour", "as": "C", "default": 0, "min": 0, "max": 2, "choices": [{"value": 0, "name": "Light"}, {"value": 1, "name": "Honey"}, {"value": 2, "name": "Brown"}]},
     {
       "name": "Wear",
       "as": "A",
@@ -59,6 +44,12 @@
     "SY": "=FY-0.006",
     "SD": "=PY-(S-PZ)*0.19232-0.022912-0.003-SY",
     "VY": "=FY+FL+0.002144"
+  },
+  "uses": {
+    "sawn-board": "github:StoryUniverseStudio/sawn-board",
+    "seat-pad": "github:StoryUniverseStudio/seat-pad",
+    "upholstery-fabric": "github:StoryUniverseStudio/upholstery-fabric",
+    "wood-oak-varnished": "github:StoryUniverseStudio/wood-oak-varnished"
   },
   "parts": {"Sawn board": "sawn-board/Sawn board", "Seat pad": "seat-pad/Seat pad"},
   "materials": {

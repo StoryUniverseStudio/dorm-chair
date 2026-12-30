@@ -1,0 +1,434 @@
+{
+  "recipe": 1,
+  "name": "Dorm chair",
+  "size": 0.3,
+  "controls": [
+    {"name": "Width", "as": "W", "default": 0.457, "min": 0.38, "max": 0.62, "unit": "m"},
+    {
+      "name": "Depth",
+      "as": "D",
+      "default": 0.572,
+      "min": 0.5,
+      "max": 0.68,
+      "unit": "m",
+      "about": "Along the runners. A very tall back leans out past them"
+    },
+    {"name": "Height", "as": "H", "default": 0.813, "min": 0.72, "max": 1, "unit": "m"},
+    {"name": "Seat height", "as": "S", "default": 0.457, "min": 0.4, "max": 0.54, "unit": "m", "about": "To the front edge of the seat"},
+    {
+      "name": "Lean",
+      "as": "L",
+      "default": 0.0,
+      "min": 0,
+      "max": 1,
+      "unit": "share",
+      "about": "0 is upright. 1 rocks it back onto the sloping part of the runners"
+    },
+    {"name": "Padded seat", "as": "P", "default": 1, "min": 0, "max": 1, "about": "0 is bare wood"},
+    {"name": "Padded back", "as": "B", "default": 1, "min": 0, "max": 1, "about": "0 is bare wood"},
+    {
+      "name": "Fabric colour",
+      "as": "F",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "about": "0 green, 1 navy, 2 burgundy, 3 charcoal, 4 grey, 5 brown"
+    },
+    {"name": "Wood colour", "as": "C", "default": 0, "min": 0, "max": 2, "about": "0 light, 1 honey, 2 brown"},
+    {
+      "name": "Wear",
+      "as": "A",
+      "default": 0.35,
+      "min": 0,
+      "max": 1,
+      "unit": "share",
+      "about": "Knocks, rubbed edges and a pressed-down seat"
+    }
+  ],
+  "worked_out": {
+    "FY": "=-(D/2)",
+    "FL": "=D*0.6",
+    "SL": "=(D-FL)/0.982004",
+    "PY": "=FY+FL+(SL-0.0225)*0.982004-0.004249",
+    "PZ": "=0.0225+(SL-0.0225)*0.188859+0.022095",
+    "UZ": "=S-(0.022 if P<0.5 else 0.046)",
+    "RZ": "=UZ-0.0275",
+    "BZ": "=S+0.02",
+    "TY": "=PY-(BZ-PZ)*0.19232",
+    "UL": "=(H-0.00469-BZ)/0.978031",
+    "SY": "=FY-0.006",
+    "SD": "=PY-(S-PZ)*0.19232-0.022912-0.003-SY",
+    "VY": "=FY+FL+0.002144"
+  },
+  "parts": {"Sawn board": "sawn-board/Sawn board", "Seat pad": "seat-pad/Seat pad"},
+  "materials": {
+    "Light oak": "wood-oak-varnished/Varnished oak",
+    "Honey oak": "wood-oak-varnished/Varnished oak",
+    "Brown oak": "wood-oak-varnished/Varnished oak",
+    "Light oak end grain": "wood-oak-varnished/Varnished oak",
+    "Honey oak end grain": "wood-oak-varnished/Varnished oak",
+    "Brown oak end grain": "wood-oak-varnished/Varnished oak",
+    "Green woven fabric": "upholstery-fabric/Upholstery fabric",
+    "Navy woven fabric": "upholstery-fabric/Upholstery fabric",
+    "Burgundy woven fabric": "upholstery-fabric/Upholstery fabric",
+    "Charcoal woven fabric": "upholstery-fabric/Upholstery fabric",
+    "Grey woven fabric": "upholstery-fabric/Upholstery fabric",
+    "Brown woven fabric": "upholstery-fabric/Upholstery fabric"
+  },
+  "places": [{"name": "rocker", "at": [0, "=VY", 0], "turn": ["=-(L*0.19)", 0, 0]}],
+  "pieces": [
+    {
+      "name": "left runner",
+      "on": "rocker",
+      "at": ["=-(W/2-0.014)", "=FY-VY", 0.0225],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.4,
+        "Length 1": "=FL",
+        "Bend 1": 0.19,
+        "Length 2": "=SL",
+        "Thickness": 0.028,
+        "Edge radius": 0.004,
+        "Grain angle": 0.076,
+        "Seed": 10,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.6"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "left front leg",
+      "on": "rocker",
+      "at": ["=-(W/2-0.014)", "=FY+0.0225-VY", 0.045],
+      "x": [0, 0, 1],
+      "y": [0, -1, 0],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.4,
+        "Length 1": "=UZ-0.045",
+        "Thickness": 0.028,
+        "Edge radius": 0.004,
+        "Seed": 20,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.6"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "left back post",
+      "on": "rocker",
+      "at": ["=-(W/2-0.014)", "=PY-VY", "=PZ"],
+      "turn": [-1.570797, -1.380796, -1.570797],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.4,
+        "Length 1": "=(BZ-PZ)/0.982004",
+        "Bend 1": -0.4,
+        "Length 2": "=UL",
+        "Thickness": 0.028,
+        "Edge radius": 0.004,
+        "Grain angle": -0.2,
+        "Seed": 30,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.6"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "left seat rail",
+      "on": "rocker",
+      "at": ["=-(W/2-0.014)", "=FY+0.045-VY", "=RZ"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.4,
+        "Length 1": "=PY-(RZ-PZ)*0.19232-0.022912-FY-0.045",
+        "Width": 0.055,
+        "Cut 2": -0.19,
+        "Seed": 40,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.6"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "right runner",
+      "on": "rocker",
+      "at": ["=W/2-0.014", "=FY-VY", 0.0225],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.4,
+        "Length 1": "=FL",
+        "Bend 1": 0.19,
+        "Length 2": "=SL",
+        "Thickness": 0.028,
+        "Edge radius": 0.004,
+        "Grain angle": 0.076,
+        "Seed": 12,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.6"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "right front leg",
+      "on": "rocker",
+      "at": ["=W/2-0.014", "=FY+0.0225-VY", 0.045],
+      "x": [0, 0, 1],
+      "y": [0, -1, 0],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.4,
+        "Length 1": "=UZ-0.045",
+        "Thickness": 0.028,
+        "Edge radius": 0.004,
+        "Seed": 22,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.6"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "right back post",
+      "on": "rocker",
+      "at": ["=W/2-0.014", "=PY-VY", "=PZ"],
+      "turn": [-1.570797, -1.380796, -1.570797],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.4,
+        "Length 1": "=(BZ-PZ)/0.982004",
+        "Bend 1": -0.4,
+        "Length 2": "=UL",
+        "Thickness": 0.028,
+        "Edge radius": 0.004,
+        "Grain angle": -0.2,
+        "Seed": 32,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.6"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "right seat rail",
+      "on": "rocker",
+      "at": ["=W/2-0.014", "=FY+0.045-VY", "=RZ"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.4,
+        "Length 1": "=PY-(RZ-PZ)*0.19232-0.022912-FY-0.045",
+        "Width": 0.055,
+        "Cut 2": -0.19,
+        "Seed": 42,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.6"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "front rail",
+      "on": "rocker",
+      "at": ["=-(W-0.056)/2", "=FY+0.0225-VY", "=RZ"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.4,
+        "Length 1": "=W-0.056",
+        "Width": 0.055,
+        "Thickness": 0.02,
+        "Seed": 51,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.6"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "back seat rail",
+      "on": "rocker",
+      "at": ["=-(W-0.056)/2", "=PY-(RZ-PZ)*0.19232-VY", "=RZ"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.4,
+        "Length 1": "=W-0.056",
+        "Width": 0.055,
+        "Thickness": 0.02,
+        "Seed": 52,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.6"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "stretcher",
+      "on": "rocker",
+      "at": ["=-(W-0.056)/2", "=FY+FL*0.55-VY", 0.0245],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.4,
+        "Length 1": "=W-0.056",
+        "Width": 0.07,
+        "Thickness": 0.019,
+        "Seed": 53,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.6"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "seat",
+      "on": "rocker",
+      "at": ["=P*0.012-W/2", "=SY+SD/2-VY", "=UZ+(0.022 if P<0.5 else 0.012)/2"],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2.5,
+        "Length 1": "=W-P*0.012*2",
+        "Width": "=SD-P*0.012*2",
+        "Thickness": "=0.022 if P<0.5 else 0.012",
+        "Edge radius": "=0.006 if P<0.5 else 0.002",
+        "Strips": 7,
+        "Seed": 61,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.6"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "seat pad",
+      "on": "rocker",
+      "at": [0, "=SY+SD/2-VY", "=UZ+0.002"],
+      "part": "Seat pad",
+      "settings": {
+        "Width": "=W",
+        "Depth": "=SD",
+        "Thickness": 0.044,
+        "Fullness": 0.014,
+        "Seed": 62,
+        "Dip": "=0.002+A*0.01",
+        "Edge wear": "=A",
+        "Dirt": "=A*0.8"
+      },
+      "materials": {
+        "Cover": {
+          "choose": "=F",
+          "from": [
+            "Green woven fabric",
+            "Navy woven fabric",
+            "Burgundy woven fabric",
+            "Charcoal woven fabric",
+            "Grey woven fabric",
+            "Brown woven fabric"
+          ]
+        },
+        "Underside": "Charcoal woven fabric"
+      },
+      "show": "=P"
+    },
+    {
+      "name": "back rest",
+      "on": "rocker",
+      "at": ["=-(W-0.056+0.002)/2", "=TY+(UL-0.0675-0.012)*0.20846-VY", "=BZ+(UL-0.0675-0.012)*0.978031"],
+      "turn": [1.360796, 0, 0],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 1.4,
+        "Length 1": "=W-0.056+0.002",
+        "Width": 0.135,
+        "Thickness": 0.018,
+        "Bow": -0.014,
+        "Edge radius": 0.005,
+        "Seed": 71,
+        "Edge wear": "=A*0.5",
+        "Knocks": "=A*0.6"
+      },
+      "materials": {
+        "Wood": {"choose": "=C", "from": ["Light oak", "Honey oak", "Brown oak"]},
+        "End grain": {"choose": "=C", "from": ["Light oak end grain", "Honey oak end grain", "Brown oak end grain"]}
+      }
+    },
+    {
+      "name": "back pad",
+      "on": "rocker",
+      "at": [0, "=TY+(UL-0.0675-0.012)*0.20846+-0.008313-VY", "=BZ+(UL-0.0675-0.012)*0.978031+0.001772"],
+      "turn": [1.360796, 0, 0],
+      "part": "Seat pad",
+      "settings": {
+        "Width": "=W-0.056-0.003",
+        "Depth": 0.139,
+        "Thickness": 0.02,
+        "Corner radius": 0.012,
+        "Edge radius": 0.011,
+        "Fullness": 0.006,
+        "Bow": -0.014,
+        "Seed": 72,
+        "Dip": 0,
+        "Edge wear": "=A",
+        "Dirt": "=A*0.8"
+      },
+      "materials": {
+        "Cover": {
+          "choose": "=F",
+          "from": [
+            "Green woven fabric",
+            "Navy woven fabric",
+            "Burgundy woven fabric",
+            "Charcoal woven fabric",
+            "Grey woven fabric",
+            "Brown woven fabric"
+          ]
+        },
+        "Underside": "Charcoal woven fabric"
+      },
+      "show": "=B"
+    }
+  ],
+  "ready_made": [
+    {"name": "Dorm chair"},
+    {"name": "Dorm chair wooden", "settings": {"Padded seat": 0, "Padded back": 0}},
+    {"name": "Dorm chair leaning", "settings": {"Lean": 1.0}}
+  ]
+}

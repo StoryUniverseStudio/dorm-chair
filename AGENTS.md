@@ -15,6 +15,7 @@ An assembly of separate objects that follow one control object. The pieces come 
 ## What to rely on
 
 - **Origin:** the **Dorm chair** empty is under the middle of the chair, at floor level. The front faces -Y.
+- **Places for a person:** `sitting place` is where the back of the hips goes, on top of the seat, and `seat front` is its front edge. Both follow the seat height. In a recipe, put a person on `sitting place`.
 - **Collections:** `Dorm chair`. Ready-made versions are named after themselves, such as `Dorm chair leaning`. The empty inside is always `Dorm chair`.
 - **Leaning:** the pieces hang from `Dorm chair, rocker`, which turns on the bend in the runners. Full lean is 0.19 radians.
 - **Pieces:** `Dorm chair, <part>`, such as `Dorm chair, seat` and `Dorm chair, left back post`.

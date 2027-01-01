@@ -66,7 +66,11 @@
     "Grey woven fabric": "upholstery-fabric/Upholstery fabric",
     "Brown woven fabric": "upholstery-fabric/Upholstery fabric"
   },
-  "places": [{"name": "rocker", "at": [0, "=VY", 0], "turn": ["=-(L*0.19)", 0, 0]}],
+  "places": [
+    {"name": "rocker", "at": [0, "=VY", 0], "turn": ["=-(L*0.19)", 0, 0]},
+    {"name": "sitting place", "on": "rocker", "at": [0, "=SY+SD-0.047-VY", "=S+(0 if P<0.5 else 0.008)"]},
+    {"name": "seat front", "on": "rocker", "at": [0, "=SY-VY", "=S"]}
+  ],
   "pieces": [
     {
       "name": "left runner",
